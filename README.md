@@ -1,30 +1,11 @@
 # PC Software Deployment Tracker
 
-## Repository Structure
+The PC Software Deployment Tracker is a multi-user web application that keeps a central list of the software used across a fleet of computers. It is written in C++ with the Wt web toolkit, runs on the University of North Alabama CSIS server, and is used through a web browser.
 
-### Folders
+There are three user types. Administrators manage user accounts and software categories. Builders manage software items and build sheets. Viewers browse and search software items by category. Every user logs in with a username and password and can only do the actions allowed for their user type.
 
-* src    - Source code
-* tests  - Test code
-* sdl    - Software Document Library
-* libs   - Software dependencies (libraries)
-* .gitea - Issue and Pull Request Templates
+A user connects to the system and is sent to a home page, then logs in. Based on their user type, they are taken to the Viewer, Builder, or Admin page. These pages read and change data stored in an SQL database.
 
-### Files
+See additional details in the [Software Requirements Specification](./sdl/documents/srs/srs_tracker.pdf) and [Software  Design Document](./sdl/documents/sdd/sdd_tracker.pdf)
 
-* .gitattributes - Configuration of file type settings
-* .gitignore     - List of files to ignore on commits
-* README.md      - This file
-
-Other top-level files are described below.
-
-## Software Peer Review Process
-
-When a pull request (PR) is created the team member creating the PR will complete the pull request template. This template ensures that every PR contains all the information needed to support an effective and efficient peer review.
-
-Every PR must be reviewed and approved by at least two other team members. The reviewers must verify the PR's source code meets the project's standards. To streamline the review process, reviewers shall use the included [pull request review template](pull_request_review_template.md) document.
-
-## Code Style Verification
-
-The included `.clang-format` file is the configuration file for the `clang-format` tool. This tool may be used to enforce a C++ source code style. The file included here is based on the Mozilla coding style for C++. For instructions on how you may automatically check and/or format your source code, see the [code style](code_style.md) document.
-
+Project created in collaboration with UNA Graduates Drew Estill, Kade Estill, and Snoe Lovvorn
