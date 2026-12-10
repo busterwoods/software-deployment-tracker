@@ -1,0 +1,22 @@
+# File patterns that should be ignored by git(1)
+*.o
+*.d
+.depend
+*.gch
+*.pch
+
+app
+*.exe
+*.out
+*.core
+
+**/obj
+**/resources
+**/build
+
+*.swp
+*.bak
+*.orig
+
+.DS_STORE
+Thumbs.db
