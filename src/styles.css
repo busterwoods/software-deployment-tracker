@@ -1,0 +1,509 @@
+/*
+ * PC Software Deployment Tracker
+ *
+ * Styles - Viewer pages (page, header, search and category column, item list)
+ * snrams, 11/29/2026
+ */
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Playfair+Display&display=swap");
+
+:root {
+    --tracker-bg: #fff1c2;
+    --tracker-text: #000;
+    --tracker-rule: #333;
+    --tracker-heading-font: "Cormorant Garamond", Garamond, Georgia, serif;
+    --tracker-body-font: "Playfair Display", Georgia, "Times New Roman", serif;
+}
+
+body {
+    margin: 0;
+    background-color: var(--tracker-bg);
+    color: var(--tracker-text);
+    font-family: var(--tracker-body-font);
+    font-size: 1.1rem;
+}
+
+/* Whole page (the viewer widget) */
+.tracker-page {
+    padding: 2rem 5.5vw;
+}
+
+/* Header: title, who is logged in, and the line under them */
+.tracker-title {
+    display: block;
+    font-family: var(--tracker-heading-font);
+    font-weight: 500;
+    font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+    line-height: 1.1;
+}
+
+.tracker-user {
+    display: block;
+    margin-top: 0.9rem;
+}
+
+.tracker-rule {
+    width: 485px;
+    max-width: 100%;
+    margin: 0.6rem 0 1rem 0;
+    border-top: 1px solid var(--tracker-rule);
+}
+
+/* Two columns: search and categories on the left, results on the right */
+.tracker-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 2.5rem;
+}
+
+.tracker-side {
+    flex: 0 0 340px;
+    max-width: 100%;
+}
+
+.tracker-main {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+/* Search box and buttons */
+.tracker-search {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.2rem 0;
+    border: none;
+    border-bottom: 1px solid var(--tracker-rule);
+    background: transparent;
+    color: var(--tracker-text);
+    font-family: var(--tracker-body-font);
+    font-size: 1.1rem;
+}
+
+    .tracker-search:focus {
+        outline: none;
+        border-bottom-width: 2px;
+    }
+
+.tracker-btn {
+    margin: 0.8rem 0.6rem 0 0;
+    padding: 0.35rem 0.9rem;
+    border: 1px solid var(--tracker-text);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--tracker-text);
+    font-family: var(--tracker-body-font);
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+    .tracker-btn:hover {
+        background: rgba(0, 0, 0, 0.08);
+    }
+
+/* Category list (for when the page lists the categories) */
+.tracker-side-heading {
+    display: block;
+    margin-top: 1.4rem;
+    font-family: var(--tracker-heading-font);
+    font-weight: 700;
+    font-size: 2.2rem;
+}
+
+.tracker-category {
+    display: block;
+    margin: 0.15rem 0;
+    padding: 0.15rem 0.6rem;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+    .tracker-category:hover {
+        background: rgba(0, 0, 0, 0.1);
+    }
+
+/* Results: heading, then the software items side by side */
+.tracker-results-heading {
+    display: block;
+    margin-bottom: 0.6rem;
+    font-family: var(--tracker-heading-font);
+    font-weight: 700;
+    font-size: 2.2rem;
+    text-decoration: underline;
+}
+
+.tracker-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.tracker-card {
+    box-sizing: border-box;
+    width: 280px;
+    max-width: 100%;
+    padding: 1rem 1.2rem 1.1rem;
+    border: 2px solid black;
+    border-radius: 13px;
+    background: #8f9d8c;
+    text-align: left;
+    transition: transform 0.12s, box-shadow 0.12s;
+}
+
+    .tracker-card:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: 4px 5px 0 rgba(0, 0, 0, 0.3);
+    }
+
+.tracker-name {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-family: var(--tracker-heading-font);
+    font-weight: 700;
+    font-size: 1.9rem;
+    line-height: 1.1;
+    text-align: left;
+}
+
+.tracker-line {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.95rem;
+    overflow-wrap: anywhere;
+}
+
+.tracker-line-label {
+    margin-right: 0.3rem;
+    font-weight: 700;
+}
+
+.tracker-line a {
+    color: var(--tracker-text);
+    text-decoration: underline;
+}
+
+    .tracker-line a:hover {
+        text-decoration: none;
+    }
+
+/* Category and version tags on an item */
+.tracker-tags {
+    margin-bottom: 0.4rem;
+}
+
+.tracker-tag {
+    display: inline-block;
+    margin: 0 0.4rem 0.4rem 0;
+    padding: 0.1rem 0.7rem;
+    border: 1px solid black;
+    border-radius: 999px;
+    background: var(--tracker-bg);
+    font-size: 0.85rem;
+}
+
+/* Message for when there is nothing to list */
+.tracker-empty {
+    display: block;
+    font-style: italic;
+}
+
+/* Main action button (black, rounded like the login button) */
+.tracker-btn-primary {
+    padding: 0.4rem 1.4rem;
+    border-color: black;
+    border-radius: 25px;
+    background: black;
+    color: white;
+}
+
+    .tracker-btn-primary:hover {
+        background: #333;
+    }
+
+/* Phones and narrow windows: stack the columns */
+@media (max-width: 800px) {
+    .tracker-layout {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .tracker-side {
+        flex: 0 0 auto;
+        width: 100%;
+    }
+}
+
+
+/* Homepage */
+.tracker-home-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+.tracker-home-login {
+    width: 300px;
+    padding: 0.7rem;
+    border: 1px solid var(--tracker-rule);
+    border-radius: 12px;
+    background: #8f9d8c;
+    color: black;
+    font-family: var(--tracker-body-font);
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+.tracker-home-rule {
+    width: 100%;
+    margin: 1.5rem 0;
+    border-top: 3px solid black;
+}
+
+.tracker-home-content {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    gap: 3rem;
+}
+
+.tracker-home-introduction {
+    font-size: 1.7rem;
+    line-height: 1.6;
+}
+
+.tracker-home-announcements {
+    font-size: 1.2rem;
+    line-height: 1.6;
+}
+
+/* Login page */
+.tracker-login-page {
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.tracker-login-title {
+    margin: 1rem 0 3rem;
+    font-family: var(--tracker-heading-font);
+    font-size: 2.5rem;
+    text-align: center;
+}
+
+.tracker-login-panel {
+    box-sizing: border-box;
+    width: 445px;
+    max-width: 100%;
+    padding: 2rem;
+    border: 2px solid black;
+    border-radius: 13px;
+    background: #8f9d8c;
+    color: black;
+    font-family: Arial, sans-serif;
+}
+
+.tracker-login-heading {
+    display: block;
+    margin-bottom: 1.5rem;
+    font-size: 1.8rem;
+}
+
+.tracker-field-label {
+    display: block;
+    margin: 1rem 0 0.5rem;
+    font-size: 1rem;
+}
+
+.tracker-login-field {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.6rem;
+    border: 1px solid #555;
+    border-radius: 7px;
+    background: transparent;
+    font-size: 1rem;
+}
+
+.tracker-login-submit {
+    width: 100%;
+    margin-top: 3rem;
+    padding: 0.7rem;
+    border: none;
+    border-radius: 25px;
+    background: black;
+    color: white;
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+.tracker-login-error {
+    display: block;
+    margin-top: 1rem;
+    color: darkred;
+}
+
+/* Admin and Builder pages */
+.tracker-role-menu {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+    margin-top: 1.5rem;
+}
+
+.tracker-menu-option {
+    display: block;
+    font-family: var(--tracker-heading-font);
+    font-size: 2.2rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+    .tracker-menu-option:hover {
+        text-decoration: underline;
+    }
+
+/* Responsive layouts */
+@media (max-width: 800px) {
+    .tracker-home-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .tracker-home-content {
+        grid-template-columns: 1fr;
+    }
+
+    .tracker-home-login {
+        width: 100%;
+    }
+}
+
+/* Manage pages: form panel, items list, and tables */
+.tracker-manage-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 2.5rem;
+    margin-top: 0.5rem;
+}
+
+.tracker-form-panel {
+    box-sizing: border-box;
+    flex: 0 0 380px;
+    max-width: 100%;
+    padding: 1rem 2rem 2rem;
+    border: 2px solid black;
+    border-radius: 13px;
+    background: #8f9d8c;
+    color: black;
+    font-family: Arial, sans-serif;
+}
+
+.tracker-form-field {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #555;
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.55);
+    font-family: Arial, sans-serif;
+    font-size: 1rem;
+}
+
+textarea.tracker-form-field {
+    min-height: 5rem;
+    resize: vertical;
+}
+
+.tracker-form-check {
+    display: block;
+    margin-top: 1rem;
+}
+
+.tracker-form-buttons {
+    display: flex;
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+}
+
+    .tracker-form-buttons .tracker-btn {
+        margin: 0;
+    }
+
+.tracker-form-submit {
+    padding: 0.6rem 1.8rem;
+    border: none;
+    border-radius: 25px;
+    background: black;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+    .tracker-form-submit:hover {
+        background: #333;
+    }
+
+.tracker-message {
+    display: block;
+    margin-top: 1rem;
+    font-weight: bold;
+}
+
+    .tracker-message:empty {
+        display: none;
+    }
+
+.tracker-manage-list {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-x: auto;
+}
+
+.tracker-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+    .tracker-table th {
+        padding: 0.4rem 0.8rem;
+        border-bottom: 2px solid var(--tracker-rule);
+        font-family: var(--tracker-heading-font);
+        font-size: 1.3rem;
+        text-align: left;
+    }
+
+    .tracker-table td {
+        padding: 0.4rem 0.8rem;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.25);
+    }
+
+    .tracker-table .tracker-btn {
+        margin: 0;
+        padding: 0.2rem 0.7rem;
+        font-size: 0.9rem;
+    }
+
+    .tracker-table .tracker-form-field {
+        display: inline-block;
+        width: auto;
+        padding: 0.3rem 0.5rem;
+        font-size: 0.95rem;
+    }
+
+.tracker-btn-danger {
+    border-color: darkred;
+    color: darkred;
+}
+
+@media (max-width: 800px) {
+    .tracker-manage-layout {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .tracker-form-panel {
+        flex: 0 0 auto;
+        width: 100%;
+    }
+}

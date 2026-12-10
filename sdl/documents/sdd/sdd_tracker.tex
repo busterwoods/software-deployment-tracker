@@ -1,0 +1,417 @@
+% CS 455, FA'26 Software Design Document template
+% Software design template based on the template from
+% https://tex.stackexchange.com/questions/42602/software-requirements-specification-with-latex
+%
+\documentclass[letterpaper,12pt,oneside,listof=totoc,parskip=full]{scrreprt}
+\usepackage{listings}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{underscore}
+\usepackage[bookmarks=true]{hyperref}
+\hypersetup{
+%    bookmarks=false,                                % show bookmarks bar
+    pdftitle={Software Design Document}, % title
+%    pdfauthor={Yiannis Lazarides},                  % author
+%    pdfsubject={TeX and LaTeX},                     % subject of the document
+%    pdfkeywords={TeX, LaTeX, graphics, images},     % list of keywords
+    colorlinks=true,                                % false: boxed links; true: colored links
+    linkcolor=blue,                                 % color of internal links
+    citecolor=black,                                % color of links to bibliography
+    filecolor=black,                                % color of file links
+    urlcolor=purple,                                % color of external links
+    linktoc=page                                    % only page is linked
+}%
+\def\myversion{1.0 }
+
+\date{\today}
+\author{} % suppress warning, do not fill this in
+\begin{document}
+
+% we don't use \maketitle because we overide the default title page here
+\begin{titlepage}
+\flushright
+\rule{\textwidth}{5pt}\vskip1cm
+\Huge{SOFTWARE DESIGN DOCUMENT}\\
+\vspace{1.5cm}
+for\\
+\vspace{1.5cm}
+PC Software Deployment Tracker\\
+\vspace{1.5cm}
+\LARGE{Release 1.0\\}
+\vspace{1.5cm}
+\LARGE{Version \myversion approved\\}
+\vspace{1.5cm}
+Prepared by Drew, Kade, Snoe, Troy\\
+\vfill
+\rule{\textwidth}{5pt}
+\end{titlepage}
+
+\tableofcontents
+% this will be automatically created from chapters, sections, and subsections
+
+\listoffigures
+% this will be automatically created from the figure environment
+
+\listoftables
+% this will be automatically created from the table environment
+
+\chapter*{Revision History}
+% Update this table for each revision of the requirements
+% Add the new content followed by a \hline
+
+\begin{tabular}{| c | p{0.60\textwidth} | p{0.30\textwidth} |}
+\hline
+Date     & Description   & Revised by \\
+\hline
+11/01/26 & Initial draft & Troy, Snoe, Kade, Drew \\
+\hline
+\end{tabular}
+
+% What is a Software Design Document (SDD)?
+%
+% Software design is a process by which the software requirements are translated into a representation of software components, interfaces, and data necessary for the implementation phase. The SDD shows how the software system will be structured to satisfy the requirements. It is the primary reference for code development and, therefore, it must contain all the information required by a programmer to write code. The SDD is typically performed in two stages. The first is a preliminary design in which the overall system architecture and data architecture is defined. In the second stage -- i.e., the detailed design stage -- more detailed data structures are defined and algorithms are developed for the defined architecture.
+%
+% This template is an annotated outline for a software design document adapted from the IEEE Recommended Practice for Software Design Descriptions. The IEEE Recommended Practice for Software Design Descriptions have been reduced in order to simplify this assignment while still retaining the main components and providing a general idea.
+%
+
+\chapter{INTRODUCTION}
+
+\section{Purpose}
+
+% Identify the purpose of this SDD and its intended audience. (e.g. ``This software design document describes the architecture and system design of XX ...'').
+This Software Design Document (SDD) describes the architecture and design of the PC Software Deployment Tracker. It is intended for the developers who will implement the system and for the instructor who will review it.
+
+\section{Scope}
+
+% Provide a description and scope of the software and explain the goals, objectives and benefits of your project. This can be copied from the SRS.
+The PC Software Deployment Tracker is a web application where builders manage software items and build sheets, administrators manage accounts and categories, and viewers look up software items by category. All users log in with a username and password. The system does not install software on PCs, track hardware, or offer user self-registration.
+
+\section{Overview}
+
+% Provide an overview of this document and its organization.
+This document describes the design of the PC Software Deployment Tracker. Chapter 2 gives a general overview of the system. Chapter 3 covers the architecture, including the modules and the reasons for the design. Chapter 4 covers the data design. Chapter 5 describes each component. Chapter 6 covers the user interface and screen designs. Chapter 7 is the requirements traceability matrix, linking each SRS requirement to the components that satisfy it.
+
+\section{References}
+ 
+% This section is optional. List any documents, if any, which were used as sources of information.
+\begin{itemize}
+  \item PC Software Deployment Tracker Software Requirements Specification, Version 1.0.
+\end{itemize}
+
+\section{Definitions and Acronyms}
+
+% This section is optional. Provide definitions of all terms, acronyms, and abbreviations that the reader may need to know to properly understand this SDD. These definitions should be items used in the SDD that are most likely not known to the audience.
+\begin{table}[H]
+\caption{Definitions and Acronyms}
+\begin{tabular}{| l | p{0.70\textwidth} |}
+\hline
+\textbf{Term} & \textbf{Description} \\
+\hline
+CRUD & Create, Read, Update, and Delete. \\
+\hline
+Software Item & A record describing one piece of software. \\
+\hline
+Build Sheet & A record created by a builder that describes a software build. \\
+\hline
+SQL & Structured Query Language. \\
+\hline
+Wt & The ``Witty'' Web Toolkit, a C++ library for building web applications. \\
+\hline
+\end{tabular}
+\end{table}
+
+
+\chapter{SYSTEM OVERVIEW}
+
+% Give a general description of the functionality, context, and design of your project. Provide any background information if necessary.
+The PC Software Deployment Tracker is a multi-user web application that keeps a central list of the software used across a fleet of computers. It is written in C++ with the Wt web toolkit, runs on the University of North Alabama CSIS server, and is used through a web browser.
+
+There are three user types. Administrators manage user accounts and software categories. Builders manage software items and build sheets. Viewers browse and search software items by category. Every user logs in with a username and password and can only do the actions allowed for their user type.
+
+A user connects to the system and is sent to a home page, then logs in. Based on their user type, they are taken to the Viewer, Builder, or Admin page. These pages read and change data stored in an SQL database. Chapter 3 describes the architecture in detail.
+
+
+\chapter{SYSTEM ARCHITECTURE}
+
+\section{Architectural Design}
+The System will be composed of the following modules, as dictated in Figure~\ref{fig:package-module}
+\begin{figure}[h]
+\centering
+\includegraphics[width=1.2\textwidth]{packageDiagram.drawio.png}
+\caption{UML Component Diagram of Packages}
+\label{fig:package-module}
+\end{figure}
+\begin{itemize}
+  \item The Entry module shall be the starting point of execution for the program. The Entry module shall receive a connection from the end user, start the myApp application that switches between all pages, and show the home page. The Entry module shall communicate with the Login module
+  \item The Login module shall be reached from the Entry module. The Login module shall handle user authentication. The Login module shall communicate with the Viewer, Builder, and Admin modules
+  \item The Viewer module shall be reached from the Login, Builder, and Admin modules. The Viewer module shall handle viewing and searching the Software Item table. The Viewer module shall communicate with the Builder and Admin modules
+  \item The Builder module shall be reached from the Login module. The Builder module shall handle CRUD operations for new software items and build sheets. The Builder module shall communicate with the Viewer module
+  \item The Admin module shall reached from the Login module. The Admin module shall handle CRUD operations for users and software item categories. The Admin module shall communicate with the Viewer module.
+\end{itemize}
+% Develop a modular program structure and explain the relationships between the modules to achieve the complete functionality of the system. This is a high level overview of how responsibilities of the system are partitioned and then assigned to subsystems. Identify each high level subsystem and the roles or responsibilities assigned to it. Describe how these subsystems collaborate with each other in order to achieve the desired functionality. Don't go into too much detail about the individual subsystems. The main purpose is to gain a general understanding of how and why the system was decomposed, and how the individual parts work together. Provide a diagram showing the major subsystems and data repositories and their interconnections. Refer to and describe the diagram in the narrative.
+
+\section{Decomposition Description}
+Each Module will be decomposed in the following manner.
+\subsection{Entry Module}
+The Entry module shall be composed of main.cpp, myApp, and home. main.cpp shall start a new myApp for each user who connects to the server. myApp shall be the only Wt application class in the system. It shall hold every page in a stacked widget, switch between pages when a page signals it, and store the logged-in user's username and user type for the session. Home shall be the landing page, and it shall give the user the option to log in.
+Figure~\ref{fig:entry-module} shows a uml class diagram for the Entry module.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{entry-module.drawio.png}
+\caption{UML Class Diagram of Entry Module}
+\label{fig:entry-module}
+\end{figure}
+
+\subsection{Login Module}
+Figure~\ref{fig:login-module} shows a uml class diagram for the Login module.
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\textwidth]{loginmodule.drawio.png}
+\caption{UML Class Diagram of Login Module}
+\label{fig:login-module}
+\end{figure}
+The Login module shall be composed of the Login.cpp, and Authenticate.cpp class. Login shall be a page inside myApp. This page should give the user the ability to enter username and password information to login. Upon submitting credentials, Login.cpp calls an instance of Authenticate. Authenticate will check the Users table, confirm correct information from the user, then return a corresponding success message. On success, Login shall save the user's username and user type in myApp's session and signal myApp to show the Admin, Builder, or Viewer page based on the user type.
+
+\subsection{Viewer Module}
+Figure~\ref{fig:viewer-module} shows a uml class diagram for the Viewer module.
+\begin{figure}[h]
+\centering
+\includegraphics[width=1.5\textwidth]{viewerModule.png}
+\caption{UML Class Diagram of Viewer Module}
+\label{fig:viewer-module}
+\end{figure}
+The Viewer module shall be composed of the viewer, view, softItem, and itemCRUD classes. When a user logs in with Viewer credentials, they will be redirected to the viewer page, which is the home page for viewers. From there, the view page shall let the user list, browse by category, and search active software items through an itemCRUD instance. itemCRUD shall access the Software Items table and create softItem objects to display to the user. Admins and builders shall also be able to open the view page from their own menu.
+
+\subsection{Builder Module}
+The Builder module shall be composed of the builder, buildCRUD, and buildSheet classes. When a user logs in with builder credentials, they are redirected to a builder page, which is a menu page. From this page, the user shall be able to open the manageItems page, which lets them add, edit, and delete software items through an instance of itemCRUD. Build sheets shall be created, read, updated, and deleted through buildCRUD, which shall access the Build Sheets and Build Sheet Items tables and create buildSheet objects.
+Figure~\ref{fig:builder-module} shows a uml class diagram for the Builder module.
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\textwidth]{builder-module.drawio.png}
+\caption{UML Class Diagram of Builder Module}
+\label{fig:builder-module}
+\end{figure}
+
+\subsection{Admin Module}
+Figure~\ref{fig:admin-module} shows a uml class diagram for the Admin module.
+\begin{figure}[h]
+\centering
+\includegraphics[width=1.5\textwidth]{adminModule.png}
+\caption{UML Class Diagram of Admin Module}
+\label{fig:admin-module}
+\end{figure}
+The Admin module shall be composed of the admin, userCRUD, manageUser, manageCat, user editableUser, and catCRUD classes. When a user logs in with admin credentials, they are redirected to the admin page, which is a menu page. From this page, the user shall be able to open the manageUsers page to add, edit, and delete users of any type through an instance of userCRUD, which communicates with the Users table. The user shall also be able to open the manageCategories page to add, rename, and delete software item categories through an instance of catCRUD, which communicates with the Categories table.
+% Provide a decomposition of each one of the subsystems in the architectural design. You may choose to give a functional description or an object oriented (OO) description. For a functional description use appropriate diagrams such as top-level data flow diagrams (DFD) and structured decomposition diagrams. For an OO description use the appropriate diagrams such as subsysterm model, object diagrams, generalization diagram(s), aggregation diagram(s), interface, and specification diagrams.
+
+\section{Design Rationale}
+
+% Discuss the rationale for selecting the architecture described in the previous section including critical issues and trade/offs that were considered. You may discuss other architectures that were considered, provided that you explain why you didn't choose them.
+The system is split into modules by user type (Viewer, Builder, and Admin), with an Entry and a Login module in front. Each user type has its own Wt page, so each page only offers the actions that user type is allowed to do. This supports the requirement to restrict actions by user type, and it means a new user type can be added later by adding a new module.
+
+The web pages do not talk to the database directly. Instead, a CRUD class handles all database operations, and the pages call it. This was chosen because the first design would have needed an SQL connection and its own insert and delete code in every page. Moving that code into CRUD classes keeps the pages smaller and clearer, and database changes only need to be made in one place. userCRUD, itemCRUD, buildCRUD, and catCRUD each handle one part of the data. Each CRUD class connects to the database through the MariaDB C library, reading the database login from a configuration file outside the code so that no password is stored in the repo.
+
+The system uses an SQL database and the Wt toolkit because the project requires them.
+
+
+\chapter{DATA DESIGN}
+
+\section{Data Description}
+
+The system shall store its data in a single SQL database composed of five tables: Users, Categories, Software Items, Build Sheets and Build Sheet Items.
+
+The Users table shall store each user's username, hashed password, and user type. The Categories table shall store the list of categories, such as COMMON, CS, and CIS. The Software Items table shall store the information about each piece of software, including which category it belongs to and who last edited it.
+
+Build sheets shall use two tables. The Build Sheets table shall store basic information about each sheet, its ID and the date and time it was created. The Build Sheet Items table shall store which software is on which sheet. Two tables are necessary because one sheet can have many pieces of software, and one piece of software can be on many sheets. Splitting them up keeps the system from saving the same information over and over.
+
+Figure~\ref{fig:erd} 
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\textwidth]{entityRelationshipDiagram2.png}
+\caption{Entity Relationship Diagram}
+\label{fig:erd}
+\end{figure}
+
+The web pages shall not talk to the database directly. Instead, each table shall have its own CRUD class that handles adding, reading, updating, and deleting data. These classes shall pass the data to the web pages as C++ objects. 
+
+\section{Data Dictionary}
+
+The following lists the database tables and classes used by the system, in alphabetical order.
+
+\subsection{Database Tables}
+\begin{itemize}
+  \item \textbf{Build Sheet Items} --- Shall store which software items are on which build sheet. Each row shall hold a build sheet ID and a software item ID.
+  \item \textbf{Build Sheets} --- Shall store one row per build sheet, including its ID and the date and time it was created.
+  \item \textbf{Categories} --- Shall store one row per category, including its ID and name.
+  \item \textbf{Software Items} --- Shall store one row per software item, including its ID, name, version, source URL, license type, category, notes, active status, last edited date and time, and the builder who last edited it.
+  \item \textbf{Users} --- Shall store one row per user, including their ID, username, hashed password, and user type (admin, builder, or viewer).
+\end{itemize}
+
+\subsection{Classes}
+\begin{itemize}
+  \item \textbf{admin} --- Shall be the menu page for admins, with options to manage users, manage categories, and view software items.
+  \item \textbf{authenticate} --- Shall check a username and password against the hash in the Users table and report whether the login succeeded.
+  \item \textbf{buildCRUD} --- Shall create, read, update, and delete build sheets and the list of software items on each sheet in the database.
+  \item \textbf{builder} --- Shall be the menu page for builders, with options to manage software items, manage build sheets, and view software items.
+  \item \textbf{buildSheet} --- Shall hold the information for one build sheet, including its creation date and time and its list of software items.
+  \item \textbf{category} --- Shall hold the ID and name for one category.
+  \item \textbf{catCRUD} --- Shall create, read, update, and delete categories in the database.
+  \item \textbf{editableUser} --- Shall hold the information for a user account being managed by the admin.
+  \item \textbf{home} --- Shall be the Wt landing page and shall give the user the option to log in.
+  \item \textbf{itemCRUD} --- Shall create, read, update, and delete software items in the database.
+  \item \textbf{login} --- Shall be the page with the login form. It shall use authenticate to check the user's information and send the user to the Admin, Builder, or Viewer page based on their user type.
+  \item \textbf{manageCategories} --- Shall be the admin page for adding, renaming, and deleting categories using catCRUD.
+  \item \textbf{manageItems} --- Shall be the builder page for adding, editing, and deleting software items using itemCRUD. Saving an item shall record the logged in builder as the last editor.
+  \item \textbf{manageUsers} --- Shall be the admin page for adding, editing, and deleting user accounts through userCRUD.
+  \item \textbf{myApp} --- Shall be the Wt application. It shall hold every page, switch between them, and store the logged in user's username and user type.
+  \item \textbf{softItem} --- Shall hold the information for one software item: name, version, source URL, license type, category, notes, active status, last edited date and time, and the builder who last edited it.
+  \item \textbf{user} --- Shall hold the logged-in user's username and user type.
+  \item \textbf{userCRUD} --- Shall add, update, and delete user accounts in the database. Passwords shall be hashed before they are saved.
+  \item \textbf{view} --- Shall be the page for listing, browsing by category, and searching software items, sorted by name. Only active items shall be shown.
+  \item 
+  \item   \item \textbf{viewer} --- Shall be the home page for viewers, with an option to view software items.
+\end{itemize}
+
+
+\chapter{COMPONENT DESIGN}
+
+When a user connects, main.cpp shall open the Home page, which shall let the user go to the login page.
+
+On the Login page, the user shall enter a username and password. Authenticate shall check this against the Users table, comparing the hashed passwords. If the login is correct, the user shall be sent to the Admin, Builder, or Viewer page based on their user type. If not, an error message shall be shown. Login should take no more than three seconds.
+
+The Viewer page shall show a list of categories, a search box, and a button to view all software items.. When the user picks one, itemCRUD shall get the software in that category and show it in alphabetical order.
+
+The manageItems page shall let builders add, edit, and delete software items using itemCRUD. When an item is saved, the date, time, and builder's name shall be saved with it. Builders shall also create, edit, and delete build sheets using buildCRUD by choosing which software goes on each sheet.
+
+The manageUsers page shall let admins add, edit, and delete the user accounts  of any type using userCRUD, and the manageCategories page shall let them add, edit, and delete categories using catCRUD. Passwords shall be hashed before they are saved.
+
+Pages shall only be reachable through the menus for the logged in user's type. myApp shall decide which pages each user can open, and each page's back button shall return the user to their home page.
+
+\chapter{HUMAN INTERFACE DESIGN}
+
+\section{Overview of User Interface}
+
+This section will describe the functionality of the system from the user's perspective and explain how the user will be able to interact with the system to complete all the expected features and the feedback information that will be displayed for the user.
+
+The PC Software Deployment Tracker shall provide a web-based interface that users can access through a modern web browser. Once the user is connected to the application they will encounter a home page that will give an option to log in. When the user clicks log in they will be redirected to a page where they will be able to enter their credentials of a username and password.
+
+If their credentials are incorrect an error message stating one or both credentials are incorrect and the user will be asked to try again. Once the credential authentication has succeeded then the user will be redirected to the appropriate page according to their user type of Admin, Builder or Viewer. 
+
+The Viewer page shall allow users to browse software items by category and search them. Software items shall be displayed alphabetically by name, and only active software items shall be visible. Admins and builders shall also be able to view software items from their own menus.
+
+The Builder page shall allow builders to add, edit, and
+delete software items. Builders shall also be able to create, view, edit, and delete build sheets. Build sheets shall display their software items grouped by category.
+
+The Admin page shall allow administrators to add, edit, and delete user accounts. Administrators shall also be able to add, edit, and delete software categories.
+
+Each page shall restrict access to the actions permitted
+for its corresponding user type. Users who attempt to access
+a page they are not authorized to use shall be redirected
+to their own page.
+\section{Screen Designs}
+
+Figures 6.1 - 6.7 are mock-ups of the interface from the user's perspective. The mock-up follows one example path from an Builder user type that is updating the name of a software item.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=1.0\textwidth]{Homepage.png}
+\caption{Interface Diagram of Homepage}
+\label{fig:homepage}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=1.0\textwidth]{Login.png}
+\caption{Interface Diagram of Login Screen}
+\label{fig:login}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=1.0\textwidth]{Viewer.png}
+\caption{Interface Diagram of Viewer User}
+\label{fig:viewer}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=1.0\textwidth]{Builder.png}
+\caption{Interface Diagram of Builder User}
+\label{fig:builder}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=1.0\textwidth]{ManageSoftItemsMenu.png}
+\caption{Interface Diagram for Managing Software Items Menu}
+\label{fig:manage-items}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=1.0\textwidth]{ManageSoftItemDetails.png}
+\caption{Interface Diagram for Managing Software Item Details}
+\label{fig:item-details}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=1.0\textwidth]{Admin.png}
+\caption{Interface Diagram of Admin User}
+\label{fig:admin}
+\end{figure}
+
+
+\chapter{REQUIREMENTS TRACEABILTY MATRIX}
+
+The Requirements Traceability Matrix is a cross-reference that traces each component and data structure to the requirements in the SRS document. Each requirement is referenced by their number/code that was used in the SRS document.
+
+\begin{table}[H]
+\centering
+\caption{Requirements Traceability Matrix}
+\label{tab:traceability}
+\begin{tabular}{| c | p{0.70\textwidth} |}
+\hline
+Requirement Code     & Component \\
+\hline
+\hline
+PF01 & admin, manageUsers, userCRUD, Users table\\
+\hline
+PF02 & admin, manageCategories, catCRUD, Categories table\\
+\hline
+PF03 & builder, manageItems, itemCRUD, Software Items table\\
+\hline
+PF04 & builder, buildCRUD, buildSheet, Build Sheets and Build Sheet Items tables\\
+\hline
+PF05 & viewer, view, itemCRUD\\
+\hline
+PF06 & home, login, authenticate\\
+\hline
+PF07 & admin, builder, view\\
+\hline
+PR01 & myApp (one Wt application per user session)\\
+\hline
+PR02 & login, authenticate\\
+\hline
+PR03 & view, itemCRUD, Software Items table\\
+\hline
+PR04 & myApp, home, login, viewer, builder, admin\\
+\hline
+PR05 & manageUsers, userCRUD, Users table\\
+\hline
+PR06 & manageItems, itemCRUD, Software Items table\\
+\hline
+SR01 & login, authenticate, Users table\\
+\hline
+SR02 & userCRUD (bcrypt hashing), authenticate (bcrypt checking), Users table\\
+\hline
+SR03 & myApp, login, admin, builder, viewer\\
+\hline
+\end{tabular}
+\end{table}
+% references
+% uncomment the following 3 lines if you have references
+%\renewcommand{\bibname}{\section{References}}
+%\bibliography{your-bib-filename-without-dot-bib}
+%\bibliographystyle{acm}
+
+\end{document}

@@ -1,0 +1,251 @@
+% CS 455, FA'26 Software Requirements Document template
+% Compile with XeLaTeX or PDFLaTeX
+%
+% Software requirements template based on the template from
+% https://tex.stackexchange.com/questions/42602/software-requirements-specification-with-latex
+%
+\documentclass[letterpaper,12pt,oneside,listof=totoc]{scrreprt}
+\usepackage{listings}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{underscore}
+\usepackage[bookmarks=true]{hyperref}
+\hypersetup{
+    bookmarks=false,                                % show bookmarks bar
+    pdftitle={Software Requirements Specification}, % title
+%    pdfauthor={Yiannis Lazarides},                  % author
+%    pdfsubject={TeX and LaTeX},                     % subject of the document
+%    pdfkeywords={TeX, LaTeX, graphics, images},     % list of keywords
+    colorlinks=true,                                % false: boxed links; true: colored links
+    linkcolor=blue,                                 % color of internal links
+    citecolor=black,                                % color of links to bibliography
+    filecolor=black,                                % color of file links
+    urlcolor=purple,                                % color of external links
+    linktoc=page                                    % only page is linked
+}%
+\def\myversion{1.0 }
+
+\date{\today}
+\author{} % suppress warning, do not fill this in
+\begin{document}
+
+% we don't use \maketitle because we overide the default title page here
+\begin{titlepage}
+\flushright
+\rule{\textwidth}{5pt}\vskip1cm
+\Huge{SOFTWARE REQUIREMENTS SPECIFICATION}\\
+\vspace{1.5cm}
+for\\
+\vspace{1.5cm}
+PC Software Deployment Tracker\\                  
+\vspace{1.5cm}
+\LARGE{Draft 1.0\\}
+\vspace{1.5cm}
+\LARGE{Version \myversion\ approved\\}
+\vspace{1.5cm}
+\footnotesize{Prepared by Drew, Kade, Snoe, Troy\\}
+\vfill
+\rule{\textwidth}{5pt}
+\end{titlepage}
+
+\tableofcontents
+% this will be automatically created from chapters, sections, and subsections
+
+\listoffigures
+% this will be automatically created from the figure environment
+
+\listoftables
+% this will be automatically created from the table environment
+
+\chapter*{Revision History}
+% Update this table for each approved baselined revision of the requirements
+% Add the new content followed by a \hline
+
+\begin{tabular}{| c | p{0.50\textwidth} | p{0.40\textwidth} |}
+\hline
+Date     & Description   & Revised by \\
+\hline
+10/04/2026 & Initial SRS Drafting & Troy, Snoe, Kade, Drew \\
+\hline
+10/11/2026 & SRS Revision & Troy, Snoe, Kade, Drew \\
+\hline
+10/14/2026 & Final SRS Revision & Troy, Snoe, Kade, Drew \\
+\hline
+12/05/2026 & Updated requirements to match implementation & Troy, Snoe, Kade, Drew \\
+\hline
+\end{tabular}
+
+
+\chapter{INTRODUCTION}
+
+\section{Purpose}
+% purpose of this document
+This is the Software Requirements Specification that will describe the requirements for the PC Software Deployment Tracker. This document describes the overall product, including the operating environment expected, and the functional and nonfunctional requirements.
+
+\section{Document Conventions}
+% how to read this document
+% for example "the follwing conforms to IEEE Standards Style Manual"
+% or "conforms to RFC 2199"
+% which define "shall" "should" "may" and typographic conventions
+The following document conforms to the IEEE Standards Style Manual, which defines the standard verbiage "shall," "should," and "may," alongside additional typographic conventions defined within~\cite{IEEEManual}.
+
+\section{Acronyms}
+% list of acronyms used in this document that the typical reader won't know
+\begin{table}[H]
+\caption{Acronyms Used}
+\begin{tabular}{| c | p{0.60\textwidth} | p{0.30\textwidth} |}
+\hline
+Acronym     & Description\\
+\hline
+SQL & Structured Query Language\\
+\hline
+Wt & Web Toolkit \\
+\hline
+SDL & Software Document Library \\
+\hline
+\end{tabular}
+\end{table}
+
+%\begin{itemize}
+  %Troy- Add Acronyms here when used. Delete and reword later if we end up not using any
+ % \item \textbf{SQL} --- Structured Query Language
+ % \item \textbf{Wt} --- Web Toolkit %Troy- This might be confusing to use WT as an acronym for
+                                    %Web Toolkit, when we are also using Wt, which is the name
+                                    %of a specific Web Toolkit. We might want to look for
+                                    %other options
+%\end{itemize}
+
+\section{Project Scope}
+% brief, high level description of the software and
+% what is IN SCOPE and what is OUT OF SCOPE for the project
+The PC Software Deployment Tracker is a web application where builders manage software items and build sheets, administrators manage accounts and categories, and viewers look up software items by category. All users log in with a username and password. The system does not install software on PCs, track hardware, or offer user self-registration.
+
+
+\chapter{OVERALL DESCRIPTION}
+
+\section{Product Perspective}
+% background information about the software system to be built
+% what high level problem does it solve and why
+The PC Software Deployment Tracker will provide a centralized system that will allow a team to be able to maintain and organize a list of software used across a fleet of computers. The system will allow authorized users, builders and administrators, to manage software records and build sheets while allowing viewers to find the software without the access to modification.
+
+\section{Product Features}
+% a detailed list describing software features, NOT CODE
+% may include example screens and reports to illustrate requirements
+% may include activity or other UML diagrams
+% these should be concise, unambiguous and easily testable/verifiable
+\subsection{Administrator}
+\begin{itemize}
+    \item[PF01] Administrators shall be able to add, edit, and delete builder and viewer accounts.
+    \item[PF02] Administrators shall be able to add, edit, and delete software categories.
+\end{itemize}
+
+\subsection{Builder}
+\begin{itemize}
+    \item[PF03] Builders shall be able to add, edit, and delete software items.
+    \item[PF04] Builders shall be able to create, edit, and delete build sheets.
+\end{itemize}
+
+\subsection{Viewer}
+\begin{itemize}
+    \item[PF05] Viewers shall be able to browse and search active software items by category, with items listed alphabetically by name.
+\end{itemize}
+
+\subsection{All Users}
+\begin{itemize}
+    \item[PF06] All users shall log in using a username and password.
+    \item[PF07] Administrators and builders shall also be able to browse software items as a viewer.
+\end{itemize}
+
+Each software item shall include a name, version, source URL, license type, category, notes, active status, last edited date and time, and the builder who last edited it.
+
+
+
+Figure~\ref{fig:usecase} shows the actions each user type can perform.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{Use Case Diagram.png}
+\caption{Use case diagram for the PC Software Deployment Tracker}
+\label{fig:usecase}
+\end{figure}
+
+\section{Operating Environment}
+% who are the users?
+% how will they use the system?
+% may include use cases and usage scenarios
+%The users will be as administrator, builder, and viewer. % Should we have put the first section of product features here instead or even repeat it?
+%Troy- We could probably simply repeat the user information here, or even just move it fully
+%here instead of including it in the features
+%The software must be developed in C++ and use the Webtoolkit ``Witty''. 
+
+The PC Software Deployment Tracker shall run on the University of North Alabama CSIS server. Users shall access the system through a modern web browser without requiring a separate client application.
+
+
+\section{Design and Implementation Constraints}
+\begin{itemize}
+
+  \item[DC01] The program shall make use of the Wt Web toolkit for C++ (client will not need to be built).
+  \item[DC02] The program shall make use of an SQL Database for primary data storage.
+  \item[DC03] The program shall make use of the STL library and may make use of the BOOST library.
+\end{itemize}
+% restrictions on the software system design or implementation
+% client/server?
+% multiuser?
+% programming language?
+% specific libraries or technology?
+% diskspace required?
+% RAM required?
+% ??? other ???
+%The users will need to provide authentication. 
+
+\chapter{NONFUNCTIONAL REQUIREMENTS}
+\section{Performance Requirements}
+% easily, demonstratable, measurable and specific (SMART)
+The following Performance Requirements shall be met:
+\begin{itemize}
+  \item[PR01] The program shall be multi-user, being able to support a minimum of 5 users at a time.
+  \item[PR02] Upon submitting correct authentication information through a form, a user shall be redirected to a home screen within two seconds.
+  \item[PR03] Upon accessing a database of software items, database content shall be loaded and accessible within five seconds.
+  \item[PR04] Upon redirecting to a new page, the page's content shall load within one second.
+  \item[PR05] When an Admin user creates a new Builder or Viewer user, the new user's information shall be loaded into the designated database within two seconds.
+  \item[PR06] When a Builder user creates a new software item, the new item's information shall be loaded into the designated database within two seconds.
+\end{itemize}
+
+\section{Safety Requirements}
+Safety is defined in terms of "dangerous to humans". For example, if the software opens and closes a door that could injure a human if they got caught then there is a safety issue. Safety does not mean data loss or corruption.
+For this project, no safety requirements have been identified. 
+
+\section{Security Requirements}
+The security requirements established in this document refer to the specific rules and controls that the system shall abide by. User authentication, data encryption, and access permissions are imperative to the software system and shall be implemented through a collection of Security Attributes.
+
+The following Security Attributes shall be met:
+\begin{itemize}
+  \item[SR01] A username and password shall be required to access all accounts.
+  \item[SR02] The system shall encrypt and safely store use passwords in a protected database through a hashing algorithm.
+  \item[SR03] The system shall restrict user actions based on user types.
+\end{itemize}
+  
+\section{Software Quality Attributes}
+The following Quality Attributes shall be met:
+The software shall include the following Quality Attributes:
+\begin{itemize}
+  \item[SQ01] Availability: Software shall be available to users who wish to use it as often as possible.
+  \item[SQ02] Accessibility: Software shall be easy to access for users.
+  \item[SQ03] Modifiability: Software shall be easy to implement additional user types for potential future development.
+\end{itemize}
+  %Pointers can be difficult to use for begining programmers~\cite{Jerkins46}.
+
+\chapter{STANDARDS AND REFERENCES}
+
+\section{Applicable Standards}
+% relevant standards, NIST? ISO? IEEE? RFC?
+Code shall follow the SEI CERT C++ Coding Standard~\cite{CERTCpp} for secure coding. Code layout shall follow the Mozilla coding standard~\cite{MozillaStyle}, enforced with the clang-format file provided in the team's Gitea organization.
+
+\renewcommand{\bibname}{\section{References}}
+% use citations for any external documents
+% create a bib file, use ~\cite{ }, and run bibtex
+\bibliography{citations.bib}
+\bibliographystyle{acm}
+
+
+\end{document}
